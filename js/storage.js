@@ -11,3 +11,8 @@ export async function initialize() {
       });
 }
 
+export function savePlants(plants) {
+  localStorage.setItem(storageKey, JSON.stringify(plants));
+}
+
+
