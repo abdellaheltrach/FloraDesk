@@ -1,11 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Flora Desk</title>
+
+
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- roboto font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Configure Roboto as the default sans/body font in Tailwind v4 -->
+    <style>
+        body {
+            font-family: "Roboto", sans-serif;
+        }
+    </style>
 </head>
+
 <body>
-    
+    <header class="bg-[#daebc1]">
+        <div class="max-w-7xl mx-auto flex md:py-3 flex flex-col md:flex-row  justify-between items-center">
+            <a href="/index.html">
+                <img src="img/logo.png" alt="BusDirect Logo" class="w-36 object-contain" />
+            </a>
+            <ul class="flex flex-row items-center space-x-8 font-medium text-gray-700 p-6 pr-8">
+                <li>
+                    <a href="/index.html" class="text-[#6a8d67]  ">Tableau de bord</a>
+                </li>
+                <li>
+                    <a href="" class="hover:text-[#6a8d67]  ">Plantes</a>
+                </li>
+                <li>
+                    <a href="" class="hover:text-[#6a8d67] ">
+                        Météo
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </header>
+
+
+    <main class="max-w-7xl mx-auto px-2 ">
+
+    </main>
+
+
+
+    <!-- Footer -->
+    <footer class="bg-[#17322b] px-8 py-6 mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <img src="/img/logoFotter.png" alt="BusDirect Logo" class="w-50 object-contain" />
+            <p class="text-sm text-white/80 italic">Cultivons un avenir plus vert</p>
+        </div>
+    </footer>
+    <script type="module" src="/js/app.js"></script>
 </body>
+
 </html>
