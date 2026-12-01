@@ -52,5 +52,68 @@ export function renderCards(Data, page, size) {
             </article>`;
     })
     .join("");
+
+  renderPagination(Data, page, size);
 }
 
+function renderPagination(plantsTable, courantPage, pageSize) {
+  const paginationHTML = document.getElementById("pagination");
+  console.log(paginationHTML);
+
+  let totalElement = plantsTable.length;
+  paginationHTML.innerHTML = "";
+
+  let totalPages = Math.ceil(totalElement / pageSize);
+
+  if (totalPages <= 1) {
+    return;
+  }
+
+  // prev button
+  if (courantPage > 1) {
+    const prevBtn = document.createElement("button");
+    prevBtn.innerHTML = "&lt;";
+    prevBtn.setAttribute("aria-label", "Page précédente");
+    prevBtn.className =
+      "hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#daebc1] text-[#17322b] font-semibold";
+    prevBtn.addEventListener("click", () => {
+      renderCards(plantsTable, courantPage - 1, pageSize);
+    });
+    paginationHTML.appendChild(prevBtn);
+  }
+
+  // render all pages
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement("button");
+    btn.innerText = i;
+
+    if (i === courantPage) {
+      // page active
+      btn.setAttribute("aria-current", "page");
+      btn.className =
+        "rounded-[12px] px-4 py-2 bg-[#6a8d67] text-white font-semibold";
+    } else {
+      btn.className =
+        "hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#daebc1] text-[#17322b]";
+    }
+
+    btn.addEventListener("click", () => {
+      renderCards(plantsTable, i, pageSize);
+    });
+
+    paginationHTML.appendChild(btn);
+  }
+
+  // next button
+  if (courantPage < totalPages) {
+    const nextBtn = document.createElement("button");
+    nextBtn.innerHTML = "&gt;";
+    nextBtn.setAttribute("aria-label", "Page suivante");
+    nextBtn.className =
+      "hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#daebc1] text-[#17322b] font-semibold";
+    nextBtn.addEventListener("click", () => {
+      renderCards(plantsTable, courantPage + 1, pageSize);
+    });
+    paginationHTML.appendChild(nextBtn);
+  }
+}
