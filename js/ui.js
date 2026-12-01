@@ -82,8 +82,9 @@ function renderPagination(plantsTable, courantPage, pageSize) {
   }
 
   // render all pages
-  let startPage = courantPage > 3 ? courantPage - 3 : 1;
-  for (let i = startPage; i <= courantPage + 3; i++) {
+  let startPage = Math.max(1, courantPage - 3);
+  let endPage = Math.min(totalPages, courantPage + 3);
+  for (let i = startPage; i <= endPage; i++) {
     const btn = document.createElement("button");
     btn.innerText = i;
 
@@ -116,4 +117,12 @@ function renderPagination(plantsTable, courantPage, pageSize) {
     });
     paginationHTML.appendChild(nextBtn);
   }
+}
+
+function showPlantesLoader() {
+  document.getElementById("plantes-loader").classList.remove("hidden");
+}
+
+function hidePlantesLoader() {
+  document.getElementById("plantes-loader").classList.remove("hidden");
 }
