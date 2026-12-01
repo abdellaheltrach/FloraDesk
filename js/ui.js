@@ -58,7 +58,6 @@ export function renderCards(Data, page, size) {
 
 function renderPagination(plantsTable, courantPage, pageSize) {
   const paginationHTML = document.getElementById("pagination");
-  console.log(paginationHTML);
 
   let totalElement = plantsTable.length;
   paginationHTML.innerHTML = "";
@@ -83,7 +82,8 @@ function renderPagination(plantsTable, courantPage, pageSize) {
   }
 
   // render all pages
-  for (let i = 1; i <= totalPages; i++) {
+  let startPage = courantPage > 3 ? courantPage - 3 : 1;
+  for (let i = startPage; i <= courantPage + 3; i++) {
     const btn = document.createElement("button");
     btn.innerText = i;
 
