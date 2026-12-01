@@ -89,9 +89,180 @@
                     Voir la météo
                 </button>
             </div>
+            <!-- loader -->
+            <p id="weather-loader" class="hidden text-center mt-3 text-gray-600">Chargement de la météo...</p>
+            <!-- error -->
+            <p id="weather-error" class="hidden text-center  mt-3 text-red-600">error no city here </p>
+            <!-- weater card -->
+            <div id="resutat" class="mt-3 bg-[#daebc1] p-5 rounded-lg hidden">
+                <p class="font-bold text-lg" id="weather-city"></p>
+                <p>Température : <span id="weather-temp"></span> °C</p>
+                <p>Vent : <span id="weather-wind"></span> km/h</p>
+                <p>Précipitations : <span id="weather-rain"></span> mm</p>
+                <p id="weather-advice" class="mt-2  rounded p-2"></p>
+            </div>
+        </div>
+        <!-- Inventaire des plantes -->
+        <div class="mt-8  border border-[#daebc1] rounded-lg p-4">
+            <div class="flex flex-col justify-between sm:flex-row gap-2 md:items-center ">
+                <h2 class="text-xl font-bold text-[#17322b] mb-4">Inventaire des plantes</h2>
+                <button
+                    class="bg-[#6a8d67] text-white px-4 py-2 rounded  hover:bg-[#17322b] hover:cursor-pointer ">Ajouter
+                    une plante</button>
+            </div>
         </div>
 
+        <!-- recherche and filter  -->
+        <section>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md-4 mt-8   border border-[#daebc1] rounded-lg p-4">
+                <div class="flex flex-col sm:flex-row gap-2 md:items-center">
+                    <label for="search" class="text-center">Recherche: </label>
+                    <input id="search" type="search" placeholder="Rechercher (nom commun ou scientifique)"
+                        class="border border-gray-300 rounded px-3 py-2 w-full" />
+                </div>
+                <div>
+                    <select id="filter-category" class="border border-gray-300 rounded px-3 py-2 w-full">
+                        <option value="">Toutes les catégories</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="sort" class="sr-only">Trier</label>
+                    <select id="sort" class="border border-gray-300 rounded px-3 py-2 w-full">
+                        <option value="">Trier par...</option>
+                        <option value="name-asc">Nom (A-Z)</option>
+                        <option value="name-desc">Nom (Z-A)</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="qty-asc">Quantité croissante</option>
+                        <option value="qty-desc">Quantité décroissante</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="plants-grid"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8  border border-[#daebc1] rounded-lg p-4">
+                <!-- loader -->
+                <p id="plantes" class="col-span-full text-center mt-3 text-gray-600">Chargement de
+                    l'inventaire...
+                </p>
+                <!-- error -->
+                <p id="inventory-error" class="hidden col-span-full text-center text-red-600">error</p>
+                <!-- empty inventory -->
+                <p id="inventory-empty" class="hidden col-span-full text-center text-gray-600 py-10">
+                    Aucune plante à afficher.
+                </p>
+            </div>
+        </section>
+
+
+
     </main>
+
+    <div id="modal" class=" fixed inset-0 bg-black/50 backdrop-blur flex items-center justify-center p-4 z-50">
+        <div class="relative bg-white rounded-lg p-6 w-full max-w-md max-h-[90vh] overflow-y-auto p-4 z-50">
+            <h2 id="modal-title" class="text-xl font-bold text-[#17322b] mb-4">Ajouter une plante</h2>
+            <!-- x buuton -->
+            <button id="closeModalBtn"
+                class="absolute top-4 right-4 text-gray-400 hover:text-white hover:bg-[#35353d] p-1.5 rounded-full transition-colors cursor-pointer"
+                onclick="closeModel()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                </svg>
+            </button>
+            <form id="plant-form" novalidate class="space-y-3">
+
+
+                <!-- name  -->
+                <div>
+                    <label for="f-name" class="block font-medium">Nom</label>
+                    <input placeholder="Nom scientifique de plante" id="f-name" type="text"
+                        class="border border-gray-300 rounded px-3 py-2 w-full" />
+                    <p class="text-red-600 text-sm" id="err-name"></p>
+                </div>
+                <!-- name scien -->
+                <div>
+                    <label for="f-scientific" class="block font-medium">Nom scientifique</label>
+                    <input placeholder="Nom scientifique de plante" id="f-scientific" type="text"
+                        class="border border-gray-300 rounded px-3 py-2 w-full" />
+                    <p class="text-red-600 text-sm" id="err-scientific"></p>
+                </div>
+                <!-- categoruy -->
+                <div>
+                    <label for="f-category" class="block font-medium">Catégorie</label>
+                    <select id="f-category" class="border border-gray-300 rounded px-3 py-2 w-full">
+                        <option value="">--choisir--</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                    <p class="text-red-600 text-sm" id="err-category"></p>
+                </div>
+                <!-- exposure -->
+                <div>
+                    <label for="f-exposure" class="block font-meduim">Exposition</label>
+                    <select name="" id="f-exposure" class="border border-gray-300 rounded px-3 py-2  w-full">
+                        <option value="">--choisir--</option>
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                        <option value="Ombre">Ombre</option>
+                    </select>
+                    <p class="text-red-600 text-sm" id="err-exposure"></p>
+                </div>
+
+                <!-- watrting -->
+                <div>
+                    <label for="f-watering" class="block font-medium">Arrosage</label>
+                    <select id="f-watering" class="border border-gray-300 rounded px-3 py-2 w-full">
+                        <option value="">-- Choisir --</option>
+                        <option value="Faible">Faible</option>
+                        <option value="Modéré">Modéré</option>
+                        <option value="Fréquent">Fréquent</option>
+                    </select>
+                    <p class="text-red-600 text-sm" id="err-watering"></p>
+                </div>
+                <!-- quantity -->
+
+                <div>
+                    <label for="f-quantity" class="block font-medium">Quantité</label>
+                    <input placeholder="Quantité de plantes" id="f-quantity" type="text"
+                        class="border border-gray-300 rounded px-3 py-2 w-full" />
+                    <p class="text-red-600 text-sm" id="err-quantity"></p>
+                </div>
+                <!-- price -->
+                <div>
+                    <label for="f-price" class="block font-medium">Prix unitaire</label>
+                    <input placeholder="Prix unitaire en DH" id="f-price" type="text"
+                        class="border border-gray-300 rounded px-3 py-2 w-full" />
+                    <p class="text-red-600 text-sm" id="err-price"></p>
+                </div>
+
+                <!-- img -->
+                <div>
+                    <label for="f-img" class="block font-medium">URL de l'image</label>
+                    <input type="text" name="" id="f-img" class="border border-gray-300 rounded px-3 py-2 w-full"
+                        placeholder="image URL">
+                    <p class="text-red-600 text-sm" id="err-image"></p>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="cancel-btn"
+                        class="px-4 py-2 rounded border border-gray-300 hover:cursor-pointer">Annuller</button>
+                    <button type="submit"
+                        class="bg-[#6a8d67] text-white px-4 py-2 rounded hover:bg-[#17322b] hover:cursor-pointer">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
 
 
