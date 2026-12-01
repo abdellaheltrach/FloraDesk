@@ -1,4 +1,8 @@
 import { initialize, plants } from "./storage.js";
-initialize();
+import { renderCards } from "./ui.js";
 
-console.log(plants)
+
+
+await initialize();
+renderCards(plants);
+
