@@ -12,6 +12,7 @@ try {
   showPlantesLoader();
   await initialize();
 } catch (error) {
+  hidePlantesLoader();
   showInventoryError("Imossible de charger l'inventaire! ");
 } finally {
   hidePlantesLoader();
