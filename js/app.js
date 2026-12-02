@@ -1,9 +1,23 @@
 import { initialize, plants } from "./storage.js";
-import { handleFilter, renderCards } from "./ui.js";
+import {
+  handleFilter,
+  hidePlantesLoader,
+  renderCards,
+  renderkPIs,
+  showInventoryError,
+  showPlantesLoader,
+} from "./ui.js";
 
-await initialize();
-renderCards(plants);
-
+try {
+  showPlantesLoader();
+  await initialize();
+} catch (error) {
+  showInventoryError("Imossible de charger l'inventaire! ");
+} finally {
+  hidePlantesLoader();
+  renderCards(plants);
+  renderkPIs();
+}
 
 //add filter events
 document.getElementById("search").addEventListener("input", handleFilter);

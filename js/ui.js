@@ -1,5 +1,8 @@
 import { plants } from "./storage.js";
 
+let currentPage = 1;
+let currentSize = 12;
+
 export function renderCards(Data, page, size) {
   if (!Data) {
     return;
@@ -11,6 +14,9 @@ export function renderCards(Data, page, size) {
   if (!size) {
     size = 12;
   }
+
+  currentPage = page;
+  currentSize = size;
 
   let skipElements = (page - 1) * size;
   let takeElements = skipElements + size;
@@ -48,7 +54,7 @@ export function renderCards(Data, page, size) {
                         <button data-action="edit" data-id="${plant.id}"
                             class="flex-1 bg-[#6a8d67] text-white py-1 rounded hover:cursor-pointer hover:bg-[#17322b]">Modifier</button>
                         <button data-action="delete" data-id="${plant.id}"
-                            class="flex-1 border border-red-600 text-red-600 py-1 rounded cursor-pointer hover:bg-red-50">Supprimer</button>
+                            class="flex-1 border border-red-600 text-red-600 hover:bg-red-100 py-1 rounded cursor-pointer ">Supprimer</button>
                     </div>
                 </div>
             </article>`;
@@ -128,7 +134,6 @@ export function handleFilter() {
   const searchString = searchInput.value.toLocaleLowerCase().trim();
   const category = categorySelector.value;
   const sort = sortSelector.value;
-  
 
   const filtredPlants = plants.filter((plant) => {
     const matchInput =
@@ -154,14 +159,35 @@ export function handleFilter() {
     filtredPlants.sort((a, b) => b.quantity - a.quantity);
   }
 
-
-   renderCards(filtredPlants);
+  renderCards(filtredPlants);
 }
 
-function showPlantesLoader() {
+//stats
+
+export function renderkPIs() {
+  const refs = plants.length;
+  const totalQty = plants.reduce((sum, p) => sum + p.quantity, 0);
+  const totalValue = plants.reduce((sum, p) => sum + p.quantity * p.price, 0);
+  const critical = plants.filter((p) => p.quantity <= 5).length;
+
+  document.getElementById("stat-critical-total").textContent = critical;
+  document.getElementById(`stat-plants-total`).textContent = refs;
+  document.getElementById("stat-Quantité-total").textContent = totalQty;
+  document.getElementById("stat-Valeur-totale").textContent =
+    totalValue.toFixed(2) + " DH";
+}
+
+//loader and messages
+export function showPlantesLoader() {
   document.getElementById("plantes-loader").classList.remove("hidden");
 }
 
-function hidePlantesLoader() {
+export function hidePlantesLoader() {
   document.getElementById("plantes-loader").classList.add("hidden");
+}
+
+export function showInventoryError(message) {
+  const error = document.getElementById("inventory-error");
+  error.textContent = message;
+  error.classList.remove("hidden");
 }

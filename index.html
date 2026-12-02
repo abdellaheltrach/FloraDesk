@@ -49,10 +49,14 @@
         <!-- stats -->
         <div class="mt-6">
             <h1 class="text-2xl font-bold text-[#17322b] mb-4">Tableau de bord</h1>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div class="bg-[#daebc1] rounded-lg p-4 text-center">
                     <p class="text-gray-700">Références</p>
                     <p id="stat-plants-total" class="text-3xl font-bold text-[#17322b]">0</p>
+                </div>
+                <div class="bg-red-100 border border-red-300 rounded-lg p-4 text-center">
+                    <p class="text-red-700">Stock critique</p>
+                    <p id="stat-critical-total" class="text-3xl font-bold text-red-600">0</p>
                 </div>
 
                 <div class="bg-[#daebc1] rounded-lg p-4 text-center">
@@ -148,34 +152,17 @@
 
                 </div>
                 <!-- loader -->
-                <p id="plantes-loader" class=" hidden col-span-full text-center my-3 text-gray-600">Chargement de
+                <p id="plantes-loader" class="  col-span-full text-center my-3 text-gray-600">Chargement de
                     l'inventaire...
                 </p>
                 <!-- error -->
                 <p id="inventory-error" class="hidden col-span-full text-center my-3 text-red-600">error</p>
                 <!-- empty inventory -->
-                <p id="inventory-empty" class="hidden col-span-full text-center  my-3text-gray-600 py-10">
+                <p id="inventory-empty" class="hidden col-span-full text-center  my-3 text-gray-600 py-10">
                     Aucune plante à afficher.
                 </p>
-                <div id="pagination"
-                    class="rounded-xl col-span-full flex flex-wrap justify-center items-center gap-4 mt-3">
-                    <div class="flex flex-row justify-center items-center gap-3 w-full">
-                        <button class="rounded-[12px] px-4 py-2 bg-[#0C1E4A]/40 text-white">
-                            1
-                        </button>
-
-                        <button class="hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#E7E5E4] text-black">
-                            2
-                        </button>
-
-                        <button class="hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#E7E5E4] text-black">
-                            3
-                        </button>
-                        <button class="hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#E7E5E4] text-black">
-                            &gt;
-                        </button>
-                    </div>
-                </div>
+                <nav id="pagination" aria-label="Pagination"
+                    class="rounded-xl col-span-full flex flex-wrap justify-center items-center gap-3 mt-3"></nav>
             </div>
 
         </section>
@@ -189,8 +176,7 @@
             <h2 id="modal-title" class="text-xl font-bold text-[#17322b] mb-4">Ajouter une plante</h2>
             <!-- x buuton -->
             <button id="closeModalBtn"
-                class="absolute top-4 right-4 text-gray-400 hover:text-white hover:bg-[#35353d] p-1.5 rounded-full transition-colors cursor-pointer"
-                onclick="closeModel()">
+                class="absolute top-4 right-4 text-gray-400 hover:text-white hover:bg-[#35353d] p-1.5 rounded-full transition-colors cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 6 6 18" />
