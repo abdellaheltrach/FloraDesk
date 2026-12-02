@@ -3,6 +3,7 @@ import {
   closeModal,
   handleFilter,
   hidePlantesLoader,
+  openModal,
   renderCards,
   renderkPIs,
   showInventoryError,
@@ -39,4 +40,10 @@ modal.addEventListener("click",(e)=>{
     closeModal();
     
   }
+})
+
+//openmodal
+
+document.getElementById('add-btn').addEventListener('click',()=>{
+  openModal(null);
 })
