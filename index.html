@@ -71,7 +71,7 @@
         <div class="mt-8  border border-[#daebc1] rounded-lg p-4">
             <h2 class="text-xl font-bold text-[#17322b] mb-4">Météo de la pépinière</h2>
             <div class="flex flex-col sm:flex-row gap-2 md:items-center">
-                <label for="city" class="text-center">Ville:</label>
+                <label for="city" class="text-center">Ville </label>
                 <input id="city" class="border border-gray-300 rounded px-3 py-2 flex-1" list="cities" type="text"
                     placeholder="Choisir ou écrire une ville">
                 <datalist id="cities">
@@ -110,13 +110,9 @@
                     class="bg-[#6a8d67] text-white px-4 py-2 rounded  hover:bg-[#17322b] hover:cursor-pointer ">Ajouter
                     une plante</button>
             </div>
-        </div>
-
-        <!-- recherche and filter  -->
-        <section>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md-4 mt-8   border border-[#daebc1] rounded-lg p-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md-4 mt-8 ">
                 <div class="flex flex-col sm:flex-row gap-2 md:items-center">
-                    <label for="search" class="text-center">Recherche: </label>
+                    <label for="search" class="text-center">Recherche </label>
                     <input id="search" type="search" placeholder="Rechercher (nom commun ou scientifique)"
                         class="border border-gray-300 rounded px-3 py-2 w-full" />
                 </div>
@@ -141,29 +137,54 @@
                         <option value="qty-desc">Quantité décroissante</option>
                     </select>
                 </div>
-
             </div>
+        </div>
 
-            <div id="plants-grid"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8  border border-[#daebc1] rounded-lg p-4">
+        <!-- recherche and filter  -->
+        <section class="mt-8">
+
+            <div class="  border border-[#daebc1] rounded-lg p-4">
+                <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+
+                </div>
                 <!-- loader -->
-                <p id="plantes" class="col-span-full text-center mt-3 text-gray-600">Chargement de
+                <p id="plantes-loader" class=" hidden col-span-full text-center my-3 text-gray-600">Chargement de
                     l'inventaire...
                 </p>
                 <!-- error -->
-                <p id="inventory-error" class="hidden col-span-full text-center text-red-600">error</p>
+                <p id="inventory-error" class="hidden col-span-full text-center my-3 text-red-600">error</p>
                 <!-- empty inventory -->
-                <p id="inventory-empty" class="hidden col-span-full text-center text-gray-600 py-10">
+                <p id="inventory-empty" class="hidden col-span-full text-center  my-3text-gray-600 py-10">
                     Aucune plante à afficher.
                 </p>
+                <div id="pagination"
+                    class="rounded-xl col-span-full flex flex-wrap justify-center items-center gap-4 mt-3">
+                    <div class="flex flex-row justify-center items-center gap-3 w-full">
+                        <button class="rounded-[12px] px-4 py-2 bg-[#0C1E4A]/40 text-white">
+                            1
+                        </button>
+
+                        <button class="hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#E7E5E4] text-black">
+                            2
+                        </button>
+
+                        <button class="hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#E7E5E4] text-black">
+                            3
+                        </button>
+                        <button class="hover:cursor-pointer rounded-[12px] px-4 py-2 bg-[#E7E5E4] text-black">
+                            &gt;
+                        </button>
+                    </div>
+                </div>
             </div>
+
         </section>
 
 
 
     </main>
 
-    <div id="modal" class=" fixed inset-0 bg-black/50 backdrop-blur flex items-center justify-center p-4 z-50">
+    <div id="modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur flex items-center justify-center p-4 z-50">
         <div class="relative bg-white rounded-lg p-6 w-full max-w-md max-h-[90vh] overflow-y-auto p-4 z-50">
             <h2 id="modal-title" class="text-xl font-bold text-[#17322b] mb-4">Ajouter une plante</h2>
             <!-- x buuton -->
