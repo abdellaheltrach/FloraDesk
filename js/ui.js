@@ -202,16 +202,17 @@ export function closeModal() {
 
 const fields = {
   name: ["f-name", "err-name"],
-  scientificName: ["f-name", "err-name"],
-  category: ["f-namscientifice", "err-scientific"],
-  exposition: ["f-category", "err-category"],
+  scientificName: ["f-scientific", "err-scientific"],
+  category: ["f-category", "err-category"],
+  exposition: ["f-exposure", "err-exposure"], 
   watering: ["f-watering", "err-watering"],
   quantity: ["f-quantity", "err-quantity"],
   price: ["f-price", "err-price"],
-  image: ["f-img", "err-img"],
+  image: ["f-img", "err-image"], 
 };
 
 export function openModal(plant) {
+  clearErrors();
   document.getElementById("plant-form").reset();
   if (plant) {
     //modifying mode
@@ -224,4 +225,18 @@ export function openModal(plant) {
     document.getElementById("modal-title").textContent = "Ajouter une plante";
   }
   document.getElementById("modal").classList.remove("hidden");
+}
+
+export function clearErrors() {
+  for (const cle in fields) {
+    document.getElementById(fields[cle][1]).textContent = ``;
+  }
+}
+
+export function readForm() {
+  const donnees = {};
+  for (const cle in CHAMPS) {
+    donnees[cle] = document.getElementById(CHAMPS[cle][0]).value.trim();
+  }
+  return donnees;
 }

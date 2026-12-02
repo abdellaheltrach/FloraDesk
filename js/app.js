@@ -1,4 +1,4 @@
-import { initialize, plants } from "./storage.js";
+import { deletePlant, initialize, plants } from "./storage.js";
 import {
   closeModal,
   handleFilter,
@@ -35,15 +35,35 @@ const modal = document.getElementById("modal");
 document.getElementById("closeModalBtn").addEventListener("click", closeModal);
 document.getElementById("cancel-btn").addEventListener("click", closeModal);
 
-modal.addEventListener("click",(e)=>{
-  if (e.target===modal) {
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) {
     closeModal();
-    
   }
-})
+});
 
 //openmodal
 
-document.getElementById('add-btn').addEventListener('click',()=>{
+document.getElementById("add-btn").addEventListener("click", () => {
   openModal(null);
-})
+});
+
+//handle update and modify
+document.getElementById("plants-grid").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) {
+    return;
+  }
+  const id = button.dataset.id;
+  if (button.dataset.action === "edit") {
+    //edite mode
+    let editePlant = plants.find((p) => p.id === id);
+    openModal(editePlant);
+  } else if (button.dataset.action === "delete") {
+    //delete mode
+    if (confirm("Voulez-vous supprimer cette plante ?")) {
+      deletePlant(id);
+      renderCards(plants);
+      renderkPIs();
+    }
+  }
+});
