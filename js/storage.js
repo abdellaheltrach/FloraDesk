@@ -14,7 +14,11 @@ export async function initialize() {
     throw new Error("Fichier plants.json introuvable");
   }
   const data = await response.json();
-  plants = data.plants; // le JSON est { "plants": [...] }
+  plants = data.plants; 
+  if(!plants)
+  {
+   throw Error("Erorr fitch plants.json")
+  }
   savePlants();
 }
 

@@ -191,3 +191,12 @@ export function showInventoryError(message) {
   error.textContent = message;
   error.classList.remove("hidden");
 }
+
+
+
+//modal
+
+export function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+}
+

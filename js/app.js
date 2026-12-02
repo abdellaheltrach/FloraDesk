@@ -1,5 +1,6 @@
 import { initialize, plants } from "./storage.js";
 import {
+  closeModal,
   handleFilter,
   hidePlantesLoader,
   renderCards,
@@ -26,3 +27,16 @@ document
   .getElementById("filter-category")
   .addEventListener("change", handleFilter);
 document.getElementById("sort").addEventListener("change", handleFilter);
+
+//model close
+
+const modal = document.getElementById("modal");
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("cancel-btn").addEventListener("click", closeModal);
+
+modal.addEventListener("click",(e)=>{
+  if (e.target===modal) {
+    closeModal();
+    
+  }
+})
