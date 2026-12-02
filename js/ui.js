@@ -1,3 +1,5 @@
+import { plants } from "./storage.js";
+
 export function renderCards(Data, page, size) {
   if (!Data) {
     return;
@@ -7,7 +9,7 @@ export function renderCards(Data, page, size) {
   }
 
   if (!size) {
-    size = 8;
+    size = 12;
   }
 
   let skipElements = (page - 1) * size;
@@ -118,11 +120,48 @@ function renderPagination(plantsTable, courantPage, pageSize) {
     paginationHTML.appendChild(nextBtn);
   }
 }
+export function handleFilter() {
+  const searchInput = document.getElementById("search");
+  const categorySelector = document.getElementById("filter-category");
+  const sortSelector = document.getElementById("sort");
+
+  const searchString = searchInput.value.toLocaleLowerCase().trim();
+  const category = categorySelector.value;
+  const sort = sortSelector.value;
+  
+
+  const filtredPlants = plants.filter((plant) => {
+    const matchInput =
+      plant.name.toLocaleLowerCase().includes(searchString) ||
+      plant.scientificName.toLocaleLowerCase().includes(searchString);
+
+    const matchFilter = category === "" || plant.category === category;
+
+    return matchInput && matchFilter;
+  });
+
+  if (sort === "name-asc") {
+    filtredPlants.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  } else if (sort === "name-desc") {
+    filtredPlants.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+  } else if (sort === "price-asc") {
+    filtredPlants.sort((a, b) => a.price - b.price);
+  } else if (sort === "price-desc") {
+    filtredPlants.sort((a, b) => b.price - a.price);
+  } else if (sort === "qty-asc") {
+    filtredPlants.sort((a, b) => a.quantity - b.quantity);
+  } else if (sort === "qty-desc") {
+    filtredPlants.sort((a, b) => b.quantity - a.quantity);
+  }
+
+
+   renderCards(filtredPlants);
+}
 
 function showPlantesLoader() {
   document.getElementById("plantes-loader").classList.remove("hidden");
 }
 
 function hidePlantesLoader() {
-  document.getElementById("plantes-loader").classList.remove("hidden");
+  document.getElementById("plantes-loader").classList.add("hidden");
 }
