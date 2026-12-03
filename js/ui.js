@@ -235,8 +235,8 @@ export function clearErrors() {
 
 export function readForm() {
   const donnees = {};
-  for (const cle in CHAMPS) {
-    donnees[cle] = document.getElementById(CHAMPS[cle][0]).value.trim();
+  for (const cle in fields) {
+    donnees[cle] = document.getElementById(fields[cle][0]).value.trim();
   }
   return donnees;
 }

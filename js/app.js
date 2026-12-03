@@ -1,14 +1,24 @@
-import { deletePlant, initialize, plants } from "./storage.js";
+import {
+  addPlant,
+  deletePlant,
+  initialize,
+  plants,
+  updatePlant,
+} from "./storage.js";
 import {
   closeModal,
   handleFilter,
   hidePlantesLoader,
   openModal,
+  readForm,
   renderCards,
   renderkPIs,
   showInventoryError,
   showPlantesLoader,
 } from "./ui.js";
+
+//save edited plant id for submitting
+let editingId = null;
 
 try {
   showPlantesLoader();
@@ -45,6 +55,7 @@ modal.addEventListener("click", (e) => {
 
 document.getElementById("add-btn").addEventListener("click", () => {
   openModal(null);
+  editingId = null; // remove edite id for adding new plant
 });
 
 //handle update and modify
@@ -56,6 +67,7 @@ document.getElementById("plants-grid").addEventListener("click", (event) => {
   const id = button.dataset.id;
   if (button.dataset.action === "edit") {
     //edite mode
+    editingId = id; //set edite id
     let editePlant = plants.find((p) => p.id === id);
     openModal(editePlant);
   } else if (button.dataset.action === "delete") {
@@ -66,4 +78,32 @@ document.getElementById("plants-grid").addEventListener("click", (event) => {
       renderkPIs();
     }
   }
+});
+
+//handle submite
+
+document.getElementById("plant-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const plantInfo = readForm();
+
+  const plante = {
+    name: plantInfo.name,
+    scientificName: plantInfo.scientificName,
+    category: plantInfo.category,
+    exposition: plantInfo.exposition,
+    watering: plantInfo.watering,
+    quantity: Number(plantInfo.quantity), 
+    price: Number(plantInfo.price.replace(",", ".")),
+    image: plantInfo.image,
+  };
+
+  if (editingId === null) {
+    addPlant(plante);
+  } else {
+    updatePlant(editingId, plante);
+  }
+
+  renderCards(plants);
+  renderkPIs();
+  closeModal();
 });
