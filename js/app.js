@@ -9,6 +9,8 @@ import {
   closeModal,
   handleFilter,
   hidePlantesLoader,
+  hideWeather,
+  hideWeatherError,
   openModal,
   readForm,
   renderCards,
@@ -16,6 +18,8 @@ import {
   showErrors,
   showInventoryError,
   showPlantesLoader,
+  showWeatherError,
+  showWeatherLoader,
 } from "./ui.js";
 import { validaerPlante } from "./validation.js";
 
@@ -120,3 +124,36 @@ document.getElementById("plant-form").addEventListener("submit", (e) => {
   renderkPIs();
   closeModal();
 });
+
+
+//meteo
+
+const cityInput = document.getElementById('city');
+
+document.getElementById('city-btn').addEventListener('click',()=>{
+  handleWeatherSearch(cityInput.value.trim())
+})
+
+function handleWeatherSearch(city) {
+  if(city===""){
+    hideWeather();
+    showWeatherError("Veuillez écrire une ville.");
+    return
+  } else {
+    hideWeatherError()
+    hideWeather()
+  }
+
+
+  showWeatherLoader();
+
+
+  try {
+    
+  } catch (error) {
+    
+  }
+
+
+  
+}

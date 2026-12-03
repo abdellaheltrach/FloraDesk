@@ -247,3 +247,28 @@ export function readForm() {
   }
   return donnees;
 }
+// METEO
+export function showWeather() {
+  document.getElementById("resutat").classList.remove("hidden");
+}
+export function hideWeather() {
+  document.getElementById("resutat").classList.add("hidden");
+}
+export function showWeatherLoader() {
+  document.getElementById("weather-loader").classList.remove("hidden");
+}
+export function hideWeatherLoader() {
+  document.getElementById("weather-loader").classList.add("hidden");
+}
+
+export function showWeatherError(message) {
+  const error = document.getElementById('weather-error');
+  error.textContent=message;
+  error.classList.remove('hidden');
+}
+export function hideWeatherError() {
+  const error = document.getElementById("weather-error");
+  error.textContent = "";
+  error.classList.add("hidden");
+}
+
