@@ -13,9 +13,11 @@ import {
   readForm,
   renderCards,
   renderkPIs,
+  showErrors,
   showInventoryError,
   showPlantesLoader,
 } from "./ui.js";
+import { validaerPlante } from "./validation.js";
 
 //save edited plant id for submitting
 let editingId = null;
@@ -84,7 +86,18 @@ document.getElementById("plants-grid").addEventListener("click", (event) => {
 
 document.getElementById("plant-form").addEventListener("submit", (e) => {
   e.preventDefault();
+
+  //read the form data
   const plantInfo = readForm();
+
+  //validate and extract errors
+
+  const errors = validaerPlante(plantInfo);
+
+  if (Object.keys(errors).length>0) {
+    showErrors(errors);
+    return
+  }
 
   const plante = {
     name: plantInfo.name,

@@ -204,11 +204,11 @@ const fields = {
   name: ["f-name", "err-name"],
   scientificName: ["f-scientific", "err-scientific"],
   category: ["f-category", "err-category"],
-  exposition: ["f-exposure", "err-exposure"], 
+  exposition: ["f-exposure", "err-exposure"],
   watering: ["f-watering", "err-watering"],
   quantity: ["f-quantity", "err-quantity"],
   price: ["f-price", "err-price"],
-  image: ["f-img", "err-image"], 
+  image: ["f-img", "err-image"],
 };
 
 export function openModal(plant) {
@@ -230,6 +230,13 @@ export function openModal(plant) {
 export function clearErrors() {
   for (const cle in fields) {
     document.getElementById(fields[cle][1]).textContent = ``;
+  }
+}
+
+export function showErrors(errors) {
+  clearErrors();
+  for (const cle in fields) {
+    document.getElementById(fields[cle][1]).textContent = errors[cle];
   }
 }
 
