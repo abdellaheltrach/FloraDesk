@@ -1,12 +1,26 @@
-import { initialize, plants } from "./storage.js";
 import {
+  addPlant,
+  deletePlant,
+  initialize,
+  plants,
+  updatePlant,
+} from "./storage.js";
+import {
+  closeModal,
   handleFilter,
   hidePlantesLoader,
+  openModal,
+  readForm,
   renderCards,
   renderkPIs,
+  showErrors,
   showInventoryError,
   showPlantesLoader,
 } from "./ui.js";
+import { validaerPlante } from "./validation.js";
+
+//save edited plant id for submitting
+let editingId = null;
 
 try {
   showPlantesLoader();
@@ -26,3 +40,83 @@ document
   .getElementById("filter-category")
   .addEventListener("change", handleFilter);
 document.getElementById("sort").addEventListener("change", handleFilter);
+
+//model close
+
+const modal = document.getElementById("modal");
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("cancel-btn").addEventListener("click", closeModal);
+
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) {
+    closeModal();
+  }
+});
+
+//openmodal
+
+document.getElementById("add-btn").addEventListener("click", () => {
+  openModal(null);
+  editingId = null; // remove edite id for adding new plant
+});
+
+//handle update and modify
+document.getElementById("plants-grid").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) {
+    return;
+  }
+  const id = button.dataset.id;
+  if (button.dataset.action === "edit") {
+    //edite mode
+    editingId = id; //set edite id
+    let editePlant = plants.find((p) => p.id === id);
+    openModal(editePlant);
+  } else if (button.dataset.action === "delete") {
+    //delete mode
+    if (confirm("Voulez-vous supprimer cette plante ?")) {
+      deletePlant(id);
+      renderCards(plants);
+      renderkPIs();
+    }
+  }
+});
+
+//handle submite
+
+document.getElementById("plant-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  //read the form data
+  const plantInfo = readForm();
+
+  //validate and extract errors
+
+  const errors = validaerPlante(plantInfo);
+
+  if (Object.keys(errors).length>0) {
+    showErrors(errors);
+    return
+  }
+
+  const plante = {
+    name: plantInfo.name,
+    scientificName: plantInfo.scientificName,
+    category: plantInfo.category,
+    exposition: plantInfo.exposition,
+    watering: plantInfo.watering,
+    quantity: Number(plantInfo.quantity), 
+    price: Number(plantInfo.price.replace(",", ".")),
+    image: plantInfo.image,
+  };
+
+  if (editingId === null) {
+    addPlant(plante);
+  } else {
+    updatePlant(editingId, plante);
+  }
+
+  renderCards(plants);
+  renderkPIs();
+  closeModal();
+});

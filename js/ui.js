@@ -191,3 +191,59 @@ export function showInventoryError(message) {
   error.textContent = message;
   error.classList.remove("hidden");
 }
+
+//modal
+
+export function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+}
+
+//openmodal
+
+const fields = {
+  name: ["f-name", "err-name"],
+  scientificName: ["f-scientific", "err-scientific"],
+  category: ["f-category", "err-category"],
+  exposition: ["f-exposure", "err-exposure"],
+  watering: ["f-watering", "err-watering"],
+  quantity: ["f-quantity", "err-quantity"],
+  price: ["f-price", "err-price"],
+  image: ["f-img", "err-image"],
+};
+
+export function openModal(plant) {
+  clearErrors();
+  document.getElementById("plant-form").reset();
+  if (plant) {
+    //modifying mode
+    document.getElementById("modal-title").textContent = "Modifier la plante";
+    for (const cle in fields) {
+      document.getElementById(fields[cle][0]).value = plant[cle];
+    }
+  } else {
+    //adding mode
+    document.getElementById("modal-title").textContent = "Ajouter une plante";
+  }
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+export function clearErrors() {
+  for (const cle in fields) {
+    document.getElementById(fields[cle][1]).textContent = ``;
+  }
+}
+
+export function showErrors(errors) {
+  clearErrors();
+  for (const cle in fields) {
+    document.getElementById(fields[cle][1]).textContent = errors[cle];
+  }
+}
+
+export function readForm() {
+  const donnees = {};
+  for (const cle in fields) {
+    donnees[cle] = document.getElementById(fields[cle][0]).value.trim();
+  }
+  return donnees;
+}
