@@ -3,7 +3,9 @@ import {
   addPlant,
   deletePlant,
   initialize,
+  loadSavedCity,
   plants,
+  SaveCity,
   updatePlant,
 } from "./storage.js";
 import {
@@ -39,6 +41,13 @@ try {
   hidePlantesLoader();
   renderCards(plants);
   renderkPIs();
+
+  const city = loadSavedCity();
+
+  if (city) {
+    document.getElementById("city").value = city;
+    handleWeatherSearch(city); 
+  }
 }
 
 //add filter events
@@ -154,10 +163,11 @@ async function handleWeatherSearch(city) {
     meteo.conseil = getConseil(meteo.temperature, meteo.vent, meteo.pluie);
     hideWeatherLoader()
     showWeather(meteo);
+    SaveCity(city)
   } catch (error) {
     hideWeatherLoader();
-
     showWeatherError("imposible de trouve la ville.")
+    SaveCity("");
   }
 }
 
@@ -179,3 +189,4 @@ function getConseil(temp, vent, pluie) {
   }
   return "Conditions normales : arrosage habituel.";
 }
+
