@@ -1,3 +1,4 @@
+import { loadWeather } from "./api.js";
 import {
   addPlant,
   deletePlant,
@@ -11,6 +12,7 @@ import {
   hidePlantesLoader,
   hideWeather,
   hideWeatherError,
+  hideWeatherLoader,
   openModal,
   readForm,
   renderCards,
@@ -18,6 +20,7 @@ import {
   showErrors,
   showInventoryError,
   showPlantesLoader,
+  showWeather,
   showWeatherError,
   showWeatherLoader,
 } from "./ui.js";
@@ -98,9 +101,9 @@ document.getElementById("plant-form").addEventListener("submit", (e) => {
 
   const errors = validaerPlante(plantInfo);
 
-  if (Object.keys(errors).length>0) {
+  if (Object.keys(errors).length > 0) {
     showErrors(errors);
-    return
+    return;
   }
 
   const plante = {
@@ -109,7 +112,7 @@ document.getElementById("plant-form").addEventListener("submit", (e) => {
     category: plantInfo.category,
     exposition: plantInfo.exposition,
     watering: plantInfo.watering,
-    quantity: Number(plantInfo.quantity), 
+    quantity: Number(plantInfo.quantity),
     price: Number(plantInfo.price.replace(",", ".")),
     image: plantInfo.image,
   };
@@ -125,35 +128,54 @@ document.getElementById("plant-form").addEventListener("submit", (e) => {
   closeModal();
 });
 
-
 //meteo
 
-const cityInput = document.getElementById('city');
+const cityInput = document.getElementById("city");
 
-document.getElementById('city-btn').addEventListener('click',()=>{
-  handleWeatherSearch(cityInput.value.trim())
-})
+document.getElementById("city-btn").addEventListener("click", () => {
+  handleWeatherSearch(cityInput.value.trim());
+});
 
-function handleWeatherSearch(city) {
-  if(city===""){
+async function handleWeatherSearch(city) {
+  if (city === "") {
     hideWeather();
     showWeatherError("Veuillez écrire une ville.");
-    return
+    return;
   } else {
-    hideWeatherError()
-    hideWeather()
+    hideWeatherError();
+    hideWeather();
   }
-
+  // console.log('ehdfs')
 
   showWeatherLoader();
 
-
   try {
-    
+    const meteo = await loadWeather(city);
+    meteo.conseil = getConseil(meteo.temperature, meteo.vent, meteo.pluie);
+    hideWeatherLoader()
+    showWeather(meteo);
   } catch (error) {
-    
+    hideWeatherLoader();
+
+    showWeatherError("imposible de trouve la ville.")
+  }
+}
+
+function getConseil(temp, vent, pluie) {
+  if (pluie > 0) {
+    return "Risque de pluie : réduire l'arrosage extérieur.";
   }
 
+  if (temp >= 35) {
+    return "Forte chaleur : surveiller l'hydratation des plantes.";
+  }
 
-  
+  if (temp <= 5) {
+    return "Risque de froid : protéger les plantes fragiles.";
+  }
+
+  if (vent >= 30) {
+    return "Vent fort : protéger les jeunes arbres.";
+  }
+  return "Conditions normales : arrosage habituel.";
 }

@@ -248,7 +248,12 @@ export function readForm() {
   return donnees;
 }
 // METEO
-export function showWeather() {
+export function showWeather(weatherData) {
+  document.getElementById("weather-city").textContent = weatherData.ville;
+  document.getElementById("weather-temp").textContent = weatherData.temperature;
+  document.getElementById("weather-wind").textContent = weatherData.vent;
+  document.getElementById("weather-rain").textContent = weatherData.pluie;
+  document.getElementById("weather-advice").textContent = weatherData.conseil;
   document.getElementById("resutat").classList.remove("hidden");
 }
 export function hideWeather() {
@@ -271,4 +276,6 @@ export function hideWeatherError() {
   error.textContent = "";
   error.classList.add("hidden");
 }
+
+
 
