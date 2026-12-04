@@ -146,13 +146,14 @@ document.getElementById("city-btn").addEventListener("click", () => {
 });
 
 async function handleWeatherSearch(city) {
+
+  hideWeather();
+
   if (city === "") {
-    hideWeather();
     showWeatherError("Veuillez écrire une ville.");
     return;
   } else {
     hideWeatherError();
-    hideWeather();
   }
   // console.log('ehdfs')
 
