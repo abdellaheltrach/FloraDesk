@@ -1,5 +1,6 @@
 const storageKey = "plants";
 const countKey = "plantsCount";
+const cityKey = "city";
 
 export let plants = [];
 let plantsCount = 0;
@@ -77,4 +78,19 @@ export function deletePlant(id) {
   }
   plants.splice(deletedPlantIndex, 1);
   savePlants();
+}
+
+export function loadSavedCity() {
+  const saved = localStorage.getItem(cityKey);
+
+  if (saved) {
+    plants = JSON.parse(saved);
+    return plants;
+  }
+
+  return null;
+}
+
+export function SaveCity(city) {
+  localStorage.setItem(cityKey,JSON.stringify(city));
 }
