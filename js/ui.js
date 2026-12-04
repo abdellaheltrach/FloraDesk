@@ -61,6 +61,20 @@ export function renderCards(Data, page, size) {
     })
     .join("");
 
+  //handle emty inventory:
+
+  const emptyMsg = document.getElementById("inventory-empty");
+  if (plants.length === 0) {
+    emptyMsg.textContent =
+      "L'inventaire est vide. Ajoutez votre première plante !";
+    emptyMsg.classList.remove("hidden");
+  } else if (printSlice.length === 0) {
+    emptyMsg.textContent = "Aucun résultat ne correspond à votre recherche.";
+    emptyMsg.classList.remove("hidden");
+  } else {
+    emptyMsg.classList.add("hidden");
+  }
+
   renderPagination(Data, page, size);
 }
 
@@ -267,15 +281,12 @@ export function hideWeatherLoader() {
 }
 
 export function showWeatherError(message) {
-  const error = document.getElementById('weather-error');
-  error.textContent=message;
-  error.classList.remove('hidden');
+  const error = document.getElementById("weather-error");
+  error.textContent = message;
+  error.classList.remove("hidden");
 }
 export function hideWeatherError() {
   const error = document.getElementById("weather-error");
   error.textContent = "";
   error.classList.add("hidden");
 }
-
-
-
