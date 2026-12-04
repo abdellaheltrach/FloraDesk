@@ -23,7 +23,7 @@ export function validaerPlante(data) {
     errors.name = `nom invalide (2 a 40 caracteres)`;
   }
 
-  if (!REGEX.nom.test(name)) {
+  if (!REGEX.nom.test(scientificName)) {
     errors.scientificName = `nom invalide (2 a 40 caracteres)`;
   }
 
