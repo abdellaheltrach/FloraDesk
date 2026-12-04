@@ -84,7 +84,7 @@ export function loadSavedCity() {
   const saved = localStorage.getItem(cityKey);
 
   if (saved) {
-    city = JSON.parse(saved);
+    let city = JSON.parse(saved);
     return city;
   }
 
