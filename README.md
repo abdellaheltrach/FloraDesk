@@ -3,8 +3,8 @@
 Application web interactive de gestion d'inventaire pour pépinière, développée en JavaScript vanilla (modules ES6+) avec chargement depuis un fichier JSON local (`plants.json`), persistance via `localStorage` et intégration des APIs publiques gratuites **Open-Meteo** (Geocoding & Forecast).
 
 ## Démo & Liens
-- **Site en ligne :** [Lien Démo](#)
-- **Planification :** [Tableau Jira ](#)
+- **Site en ligne :** [https://floradesk-hazel.vercel.app/](#)
+- **Planification :** [https://abdellaheltrach.atlassian.net/jira/software/projects/FLOR/boards/34?filter=&groupBy=none&atlOrigin=eyJpIjoiZDI2OTE2OTRmY2IyNGNlZGFlYjA4MjFkMjVjOTBjNTYiLCJwIjoiaiJ9](#)
 
 ---
 
